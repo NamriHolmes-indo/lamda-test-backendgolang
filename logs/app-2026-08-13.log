@@ -36,3 +36,12 @@
 {"time":"2026-08-13T22:53:10.5295922+07:00","level":"INFO","msg":"http","method":"GET","path":"/api/v1/jurusan","status":200,"duration":"4.7345ms","request_id":"0cf08e173b453947"}
 {"time":"2026-08-13T22:53:10.5337182+07:00","level":"INFO","msg":"http","method":"GET","path":"/api/v1/mahasiswa","status":200,"duration":"8.8605ms","request_id":"406719b9874a6d6a"}
 {"time":"2026-08-13T23:00:57.3029169+07:00","level":"INFO","msg":"server berhenti dengan graceful"}
+{"time":"2026-08-13T23:19:38.3479152+07:00","level":"INFO","msg":"server start","addr":":8080"}
+{"time":"2026-08-13T23:51:40.124122+07:00","level":"INFO","msg":"http","method":"OPTIONS","path":"/api/v1/mahasiswa","status":204,"duration":"8.8264ms","request_id":"596a6e325d7528ba"}
+{"time":"2026-08-13T23:51:40.124122+07:00","level":"INFO","msg":"http","method":"OPTIONS","path":"/api/v1/jurusan","status":204,"duration":"8.8264ms","request_id":"ac0b6d73447383de"}
+{"time":"2026-08-13T23:51:40.124122+07:00","level":"INFO","msg":"http","method":"OPTIONS","path":"/api/v1/jurusan","status":204,"duration":"8.8264ms","request_id":"a8894b646b8e27b9"}
+{"time":"2026-08-13T23:51:40.124122+07:00","level":"INFO","msg":"http","method":"OPTIONS","path":"/api/v1/mahasiswa","status":204,"duration":"8.8264ms","request_id":"7f0fb3fdf2340fee"}
+{"time":"2026-08-13T23:51:40.2499131+07:00","level":"INFO","msg":"http","method":"GET","path":"/api/v1/mahasiswa","status":200,"duration":"86.4922ms","request_id":"a8d4f014aca86639"}
+{"time":"2026-08-13T23:51:40.2499131+07:00","level":"INFO","msg":"http","method":"GET","path":"/api/v1/jurusan","status":200,"duration":"86.4922ms","request_id":"891eb1f465534536"}
+{"time":"2026-08-13T23:51:40.2526623+07:00","level":"INFO","msg":"http","method":"GET","path":"/api/v1/jurusan","status":200,"duration":"1.1633ms","request_id":"9960d265dd0d366b"}
+{"time":"2026-08-13T23:51:40.2595817+07:00","level":"INFO","msg":"http","method":"GET","path":"/api/v1/mahasiswa","status":200,"duration":"8.0827ms","request_id":"6e30ca45f8f01d24"}

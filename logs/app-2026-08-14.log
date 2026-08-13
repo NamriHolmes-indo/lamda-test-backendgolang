@@ -1,0 +1,23 @@
+{"time":"2026-08-14T01:06:05.6642218+07:00","level":"INFO","msg":"server start","addr":":8080"}
+{"time":"2026-08-14T01:06:12.417194+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger/index.html","status":404,"duration":"504.8µs","request_id":"8071c4c119fe122c"}
+{"time":"2026-08-14T01:06:12.6130154+07:00","level":"INFO","msg":"http","method":"GET","path":"/favicon.ico","status":404,"duration":"0s","request_id":"2222799dae2a541c"}
+{"time":"2026-08-14T01:06:14.0868578+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger/index.html","status":404,"duration":"0s","request_id":"a559c321c92a4846"}
+{"time":"2026-08-14T01:06:36.3389021+07:00","level":"INFO","msg":"server start","addr":":8080"}
+{"time":"2026-08-14T01:06:43.1209959+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger/index.html","status":404,"duration":"0s","request_id":"7ccd6469f965985e"}
+{"time":"2026-08-14T01:06:44.5099322+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger/index.html","status":404,"duration":"0s","request_id":"e1003b0657ca2ef8"}
+{"time":"2026-08-14T01:06:59.6560796+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger","status":404,"duration":"0s","request_id":"e022f068b3b49c8a"}
+{"time":"2026-08-14T01:10:05.7759473+07:00","level":"INFO","msg":"server start","addr":":8080"}
+{"time":"2026-08-14T01:10:23.3231406+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger","status":404,"duration":"0s","request_id":"6060938e1a7059f1"}
+{"time":"2026-08-14T01:10:24.1021936+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger","status":404,"duration":"0s","request_id":"d0b834e255ab00bf"}
+{"time":"2026-08-14T01:10:31.3954891+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger/index.html","status":404,"duration":"0s","request_id":"292d501257b2ec10"}
+{"time":"2026-08-14T01:10:40.1219036+07:00","level":"INFO","msg":"server berhenti dengan graceful"}
+{"time":"2026-08-14T01:11:04.2601999+07:00","level":"INFO","msg":"server start","addr":":8080"}
+{"time":"2026-08-14T01:11:06.5235217+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger/index.html","status":200,"duration":"600.7µs","request_id":"c49c11a7cf503df3"}
+{"time":"2026-08-14T01:11:06.6132744+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger/swagger-ui.css","status":200,"duration":"618µs","request_id":"a0956689a65898cf"}
+{"time":"2026-08-14T01:11:06.6383889+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger/swagger-ui-bundle.js","status":200,"duration":"3.0771ms","request_id":"7767b5aec3234e6a"}
+{"time":"2026-08-14T01:11:06.6383889+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger/swagger-ui-standalone-preset.js","status":200,"duration":"1.2032ms","request_id":"707edf3eaf03d470"}
+{"time":"2026-08-14T01:11:06.6570901+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger/swagger-ui-standalone-preset.js","status":200,"duration":"1.0597ms","request_id":"7c7f0ead46958fc4"}
+{"time":"2026-08-14T01:11:06.6645745+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger/swagger-ui-bundle.js","status":200,"duration":"3.2666ms","request_id":"997472bfdebfb27a"}
+{"time":"2026-08-14T01:11:06.8063815+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger/doc.json","status":200,"duration":"502.7µs","request_id":"608a190ad9be0f6f"}
+{"time":"2026-08-14T01:11:06.8762912+07:00","level":"INFO","msg":"http","method":"GET","path":"/swagger/favicon-32x32.png","status":200,"duration":"0s","request_id":"d29ba9c6d9e3b18f"}
+{"time":"2026-08-14T01:12:22.692238+07:00","level":"INFO","msg":"server berhenti dengan graceful"}

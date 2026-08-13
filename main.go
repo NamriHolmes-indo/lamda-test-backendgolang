@@ -18,6 +18,11 @@ import (
 	umlog "lamda-backend/umume/log"
 )
 
+// @title           Lamda Backend API
+// @version         1.0
+// @description     REST API sistem data mahasiswa & jurusan (Technical Test Lamda).
+// @host            localhost:8080
+// @BasePath        /api/v1
 func main() {
 	cfg := config.Load()
 	umlog.Setup(cfg.LogDir)

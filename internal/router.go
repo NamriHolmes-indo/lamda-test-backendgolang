@@ -11,6 +11,9 @@ import (
 	"lamda-backend/internal/dto"
 	"lamda-backend/internal/service"
 	"lamda-backend/umume"
+
+	httpSwagger "github.com/swaggo/http-swagger"
+	_ "lamda-backend/docs"
 )
 
 
@@ -32,6 +35,7 @@ func NewRouter(mhs *service.Mahasiswa, jur *service.Jurusan, corsOrigin string) 
 	r.Get("/health", func(w http.ResponseWriter, _ *http.Request) {
 		umume.OK(w, http.StatusOK, "ok", map[string]string{"status": "up"}, nil)
 	})
+	r.Get("/swagger/*", httpSwagger.WrapHandler)
 
 	r.Route("/api/v1", func(r chi.Router) {
 		r.Route("/mahasiswa", func(r chi.Router) {
@@ -52,7 +56,6 @@ func NewRouter(mhs *service.Mahasiswa, jur *service.Jurusan, corsOrigin string) 
 	return r
 }
 
-// --- helper ---
 
 func atoiDef(s string, def, max int) int {
 	v, err := strconv.Atoi(s)
@@ -73,8 +76,16 @@ func idParam(r *http.Request) (int32, bool) {
 	return int32(v), true
 }
 
-// --- handler mahasiswa (tipis) ---
-
+// @Summary      List mahasiswa (search + pagination)
+// @Description  Mengambil daftar mahasiswa dengan filter nama/NIM dan pagination
+// @Tags         Mahasiswa
+// @Produce      json
+// @Param        search query string false "kata kunci (nama/NIM)"
+// @Param        page   query int    false "halaman, default 1"
+// @Param        limit  query int    false "per halaman, default 10 maks 100"
+// @Success      200 {object} dto.MahasiswaListDoc
+// @Failure      500 {object} dto.ErrorDoc
+// @Router       /mahasiswa [get]
 func (rt *Router) listMahasiswa(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	page, limit := atoiDef(q.Get("page"), 1, 0), atoiDef(q.Get("limit"), 10, 100)
@@ -86,6 +97,16 @@ func (rt *Router) listMahasiswa(w http.ResponseWriter, r *http.Request) {
 	umume.OK(w, http.StatusOK, "ok", data, meta)
 }
 
+// @Summary      Buat mahasiswa baru
+// @Tags         Mahasiswa
+// @Accept       json
+// @Produce      json
+// @Param        request body dto.MahasiswaRequest true "payload mahasiswa"
+// @Success      201 {object} dto.MahasiswaDoc
+// @Failure      400 {object} dto.ErrorDoc
+// @Failure      409 {object} dto.ErrorDoc
+// @Failure      500 {object} dto.ErrorDoc
+// @Router       /mahasiswa [post]
 func (rt *Router) createMahasiswa(w http.ResponseWriter, r *http.Request) {
 	var req dto.MahasiswaRequest
 	if err := decode(r, &req); err != nil {
@@ -100,6 +121,14 @@ func (rt *Router) createMahasiswa(w http.ResponseWriter, r *http.Request) {
 	umume.OK(w, http.StatusCreated, "mahasiswa dibuat", resp, nil)
 }
 
+// @Summary      Detail mahasiswa
+// @Tags         Mahasiswa
+// @Produce      json
+// @Param        id path int true "ID mahasiswa"
+// @Success      200 {object} dto.MahasiswaDoc
+// @Failure      400 {object} dto.ErrorDoc
+// @Failure      404 {object} dto.ErrorDoc
+// @Router       /mahasiswa/{id} [get]
 func (rt *Router) getMahasiswa(w http.ResponseWriter, r *http.Request) {
 	id, ok := idParam(r)
 	if !ok {
@@ -114,6 +143,17 @@ func (rt *Router) getMahasiswa(w http.ResponseWriter, r *http.Request) {
 	umume.OK(w, http.StatusOK, "ok", resp, nil)
 }
 
+// @Summary      Update mahasiswa
+// @Tags         Mahasiswa
+// @Accept       json
+// @Produce      json
+// @Param        id path int true "ID mahasiswa"
+// @Param        request body dto.MahasiswaRequest true "payload"
+// @Success      200 {object} dto.MahasiswaDoc
+// @Failure      400 {object} dto.ErrorDoc
+// @Failure      404 {object} dto.ErrorDoc
+// @Failure      409 {object} dto.ErrorDoc
+// @Router       /mahasiswa/{id} [put]
 func (rt *Router) updateMahasiswa(w http.ResponseWriter, r *http.Request) {
 	id, ok := idParam(r)
 	if !ok {
@@ -133,6 +173,14 @@ func (rt *Router) updateMahasiswa(w http.ResponseWriter, r *http.Request) {
 	umume.OK(w, http.StatusOK, "mahasiswa diperbarui", resp, nil)
 }
 
+// @Summary      Hapus mahasiswa
+// @Tags         Mahasiswa
+// @Produce      json
+// @Param        id path int true "ID mahasiswa"
+// @Success      204 {string} string "no content"
+// @Failure      400 {object} dto.ErrorDoc
+// @Failure      404 {object} dto.ErrorDoc
+// @Router       /mahasiswa/{id} [delete]
 func (rt *Router) deleteMahasiswa(w http.ResponseWriter, r *http.Request) {
 	id, ok := idParam(r)
 	if !ok {
@@ -146,8 +194,13 @@ func (rt *Router) deleteMahasiswa(w http.ResponseWriter, r *http.Request) {
 	umume.NoContent(w)
 }
 
-// --- handler jurusan ---
-
+// @Summary      List jurusan (untuk dropdown)
+// @Tags         Jurusan
+// @Produce      json
+// @Param        search query string false "kata kunci nama/fakultas"
+// @Success      200 {object} dto.JurusanListDoc
+// @Failure      500 {object} dto.ErrorDoc
+// @Router       /jurusan [get]
 func (rt *Router) listJurusan(w http.ResponseWriter, r *http.Request) {
 	data, err := rt.Jur.List(r.Context(), r.URL.Query().Get("search"))
 	if err != nil {
@@ -157,6 +210,15 @@ func (rt *Router) listJurusan(w http.ResponseWriter, r *http.Request) {
 	umume.OK(w, http.StatusOK, "ok", data, nil)
 }
 
+// @Summary      Buat jurusan baru
+// @Tags         Jurusan
+// @Accept       json
+// @Produce      json
+// @Param        request body dto.JurusanRequest true "payload jurusan"
+// @Success      201 {object} dto.JurusanDoc
+// @Failure      400 {object} dto.ErrorDoc
+// @Failure      500 {object} dto.ErrorDoc
+// @Router       /jurusan [post]
 func (rt *Router) createJurusan(w http.ResponseWriter, r *http.Request) {
 	var req dto.JurusanRequest
 	if err := decode(r, &req); err != nil {
@@ -171,6 +233,13 @@ func (rt *Router) createJurusan(w http.ResponseWriter, r *http.Request) {
 	umume.OK(w, http.StatusCreated, "jurusan dibuat", resp, nil)
 }
 
+// @Summary      Detail jurusan
+// @Tags         Jurusan
+// @Produce      json
+// @Param        id path int true "ID jurusan"
+// @Success      200 {object} dto.JurusanDoc
+// @Failure      404 {object} dto.ErrorDoc
+// @Router       /jurusan/{id} [get]
 func (rt *Router) getJurusan(w http.ResponseWriter, r *http.Request) {
 	id, ok := idParam(r)
 	if !ok {
@@ -185,6 +254,16 @@ func (rt *Router) getJurusan(w http.ResponseWriter, r *http.Request) {
 	umume.OK(w, http.StatusOK, "ok", resp, nil)
 }
 
+// @Summary      Update jurusan
+// @Tags         Jurusan
+// @Accept       json
+// @Produce      json
+// @Param        id path int true "ID jurusan"
+// @Param        request body dto.JurusanRequest true "payload"
+// @Success      200 {object} dto.JurusanDoc
+// @Failure      400 {object} dto.ErrorDoc
+// @Failure      404 {object} dto.ErrorDoc
+// @Router       /jurusan/{id} [put]
 func (rt *Router) updateJurusan(w http.ResponseWriter, r *http.Request) {
 	id, ok := idParam(r)
 	if !ok {
@@ -204,6 +283,14 @@ func (rt *Router) updateJurusan(w http.ResponseWriter, r *http.Request) {
 	umume.OK(w, http.StatusOK, "jurusan diperbarui", resp, nil)
 }
 
+// @Summary      Hapus jurusan
+// @Tags         Jurusan
+// @Produce      json
+// @Param        id path int true "ID jurusan"
+// @Success      204 {string} string "no content"
+// @Failure      404 {object} dto.ErrorDoc
+// @Failure      409 {object} dto.ErrorDoc
+// @Router       /jurusan/{id} [delete]
 func (rt *Router) deleteJurusan(w http.ResponseWriter, r *http.Request) {
 	id, ok := idParam(r)
 	if !ok {
@@ -216,5 +303,6 @@ func (rt *Router) deleteJurusan(w http.ResponseWriter, r *http.Request) {
 	}
 	umume.NoContent(w)
 }
+
 
 func decode(r *http.Request, v any) error { return json.NewDecoder(r.Body).Decode(v) }
